@@ -1,0 +1,34 @@
+i have a microsoft sql server database. the database is called 3550_Group3_Su24. it is an LMS (Learning Management System) database. it has the following tables: ASSIGNMENT, CLASS, DEPARTMENT, GROUP, GROUP_MEMBER, INSTRUCTOR, MEMBER, REGISTRATION, SECTION, STUDENT, SUBMISSION, USER, and USER_TYPE. the ASSIGNMENT table has the following columns: PostId (PK, int, not null), GroupID (FK, int, null), Assignment_Type (char(4), null), Max_Score (float, null), and Due_Date (datetime, not null). the CLASS table has the following columns: ClassID (PK, int, not null), Dept_Code (char(4), not null), Class_Code (char(6), not null), and CreditHours (int, not null). the DEPARTMENT table has the following columns: Dept_ID (PK, int, not null), Dept_Code (char(4), not null), and Department_Name (varchar(50), not null). the GROUP table has the following columns: GroupID (PK, int, not null), SectionID (FK, int, not null), and Max_Group_Size (int, not null). the GROUP_MEMBER table has the following columns: RegisterID (PK, int, not null), GroupID (FK, int, not null), and MemberID (FK, int, not null). the INSTRUCTOR table has the following columns: Inst_ID (PK, int, not null), First_Name (char(30), not null), Last_Name (char(30), not null), Title (char(30), null), Dept_ID (FK, int, null), and UserID (FK, int, null). the MEMBER table has the following columns: MemberID (PK, int, not null), UserID (int, not null), Dept_Code (char(4), not null), and User_Role (char(4), not null). the REGISTRATION table has the following columns: StudentID (PK, FK, int, not null), SectionID (PK, int, not null), Final_Grade (float, null), and Date_Enrolled (date, not null). the SECTION table has the following columns: SectionID (PK, int, not null), ClassID (FK, int, not null), taught_by (FK, int, not null), Section_Size (int, null), Remaining_Slots (int, null), and Section_Year (date, not null). the STUDENT table has the following columns: Student_ID (PK, int, not null), First_Name (char(30), not null), Last_Name (char(30), not null), Dept_ID (FK, int, null), and UserID (FK, int, null). the SUBMISSION table has the following columns: SubmissionId (PK, int, not null), MemberId (int, not null), Submission_Type (char(4), not null), SubmissionGrade (float, null), and PostID (FK, int, not null). the USER table has the following columns: User_ID (PK, int, not null), First_Name (varchar(50), not null), Last_Name (varchar(50), not null), DOB (date, not null), Phone_Number (varchar(15), null), Email_Address (varchar(100), null), Address_Street (varchar(255), null), Address_City (varchar(255), null), Address_State (char(2), null), Address_Zip_Code (char(5), null), and User_Type_ID (FK, int null). the USER_TYPE table has the following columns: User_Type_ID (PK, int, not null), User_Type_name (varchar(10), not null), and Type_Description (varchar(50), not null). Writing queries, stored procedures, functions, and triggers for the database.
+
+    1. Write a total of 10 queries for the LMS database that we created. You may need to modify/enhance the database if your database is not good enough to perform certain queries. Whenever you need to modify the database,  document the changes. I will provide you 6 queries and choose 4 queries of your choice. Mentioned the query that you choose in the normal verbal format first.
+        1. Find all the classes that a student is ever enrolled in using student id. (you can hardcode the student id in where condition)
+        2. Find all the classes that a student is currently enrolled in using student id. 
+        3. List assignments and grades for each assignment for a student for a particular class using student id and class id.  Also, sort the assignment by the assignment due date. 
+        4. List all the students enrolled in a particular class. 
+        5. List first name, last name of all the students ordered by the last name who will be taking one or more courses under a particular instructor. (Use instructor id)
+        6. List the average assignment score for each assignment for a particular class. (using class id or section id)
+        7. Query of your choice
+        8. Query of your choice
+        9.Query of your choice
+        10. Query of your choice
+    2. Stored Procedure
+        1. TODO list that appears for the instructor. Write a stored procedure that will return all the assignments that are due this week in any of the class for an instructor. The stored procedure will take as its input instructor id and use the select statement to print the assignment. 
+        2. Stored-procedure of your choice. Clearly mention the purpose of the stored procedure. Just like 1. 
+        3. Stored-procedure of your choice. Clearly mention the purpose of the stored procedure. 
+    3. Function
+        1. Write a function that will return the number of students who miss two or more assignments for a particular class. (Use classid or sectionid as input)
+        2. The function of your choice.
+    4. Trigger
+        1. trigger_update_final_score trigger. Whenever any change is made in the score of any assignment, the trigger is used to update the final score. You can come with any reasonable formula to compute the final score based on assignments/exams/quizzes etc. 
+    5. Indexes
+        1. Come up with 2 non-clustered indexes for the LMS database. Why did you choose those 2 non-clustered indexes? Justify your choice. Implement the non-clustered index. 
+
+Submission Instruction: 
+
+    A pdf or docx files containing all your queries, stored procedures, functions, triggers, and indexes information. The file also document any database changes that you need to make in order to make the queries/functions/stored-procedures work. project_phase3.pdf/docx. 
+        SQL statement for all 10 queries.
+        For "Your Choice" queries, specify the problem statement.
+        Create procedure  statement for Stored-procedures. For "Your Choice" stored procedure, specify the problem statement. 
+        Create function statement for Functions. For "Your Choice" functions, specify the problem statement. 
+        Create trigger statement for the trigger. 
+        Create index statement or picture of the index creation.
